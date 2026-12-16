@@ -1,67 +1,119 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
-import React from 'react'
-import { Nav, NavLink, NavbarContainer, NavLogo, NavItems, GitHubButton, ButtonContainer, MobileIcon, MobileMenu, MobileLink } from './NavbarStyledComponent'
-import { FaBars } from 'react-icons/fa';
-import { Bio } from '../../data/constants';
-import { useTheme } from 'styled-components';
-import Gif from '../../images/output-onlinegiftools (2).gif';
+import React, { useState } from "react";
+import {
+  Nav,
+  NavLink,
+  NavbarContainer,
+  NavLogo,
+  BrandText,
+  NavItems,
+  GitHubButton,
+  ButtonContainer,
+  ThemeToggleButton,
+  MobileControls,
+  MobileIcon,
+  MobileMenu,
+  MobileLink,
+} from "./NavbarStyledComponent";
+import { FaBars, FaTimes, FaGithub, FaMoon, FaSun } from "react-icons/fa";
+import { Bio } from "../../data/constants";
+import Gif from "../../images/output-onlinegiftools (2).gif";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = React.useState(false);
-  const theme = useTheme()
+const navLinks = [
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
+  { label: "Contact", href: "#contact" },
+];
+
+const Navbar = ({ darkMode, toggleTheme }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <Nav>
       <NavbarContainer>
-        <NavLogo to='/'>
-        <a style={{ display: "flex", alignItems: "center", color: "white", marginBottom: '20px', cursor: 'pointer' }}>
-        <img 
-  src={Gif} // Replace `Gif` with your GIF file import or URL
-  alt="Portfolio Logo Animation" 
-  style={{ width: '3.5rem', height: '3rem', marginRight: '10px' }} 
-/>
-
-</a>
-
+        <NavLogo href="#home" aria-label="Back to top">
+          <img
+            src={Gif}
+            alt="Manish Khatriya Logo"
+            style={{ width: "2.6rem", height: "2.6rem", objectFit: "contain", display: "block" }}
+          />
+          <BrandText>
+            Manish<span>.dev</span>
+          </BrandText>
         </NavLogo>
-        <MobileIcon>
-          <FaBars onClick={() => {
-            setIsOpen(!isOpen)
-          }} />
-        </MobileIcon>
-        <NavItems>
-          <NavLink href="#about">About</NavLink>
-          <NavLink href='#skills'>Skills</NavLink>
-          <NavLink href='#experience'>Experience</NavLink>
-          <NavLink href='#projects'>Projects</NavLink>
-          <NavLink href='#education'>Education</NavLink>
-        </NavItems>
-        <ButtonContainer>
-          <GitHubButton href={Bio.github} target="_blank">Github Profile</GitHubButton>
-        </ButtonContainer>
-        {
-          isOpen &&
-          <MobileMenu isOpen={isOpen}>
-            <MobileLink href="#about" onClick={() => {
-              setIsOpen(!isOpen)
-            }}>About</MobileLink>
-            <MobileLink href='#skills' onClick={() => {
-              setIsOpen(!isOpen)
-            }}>Skills</MobileLink>
-            <MobileLink href='#experience' onClick={() => {
-              setIsOpen(!isOpen)
-            }}>Experience</MobileLink>
-            <MobileLink href='#projects' onClick={() => {
-              setIsOpen(!isOpen)
-            }}>Projects</MobileLink>
-            <MobileLink href='#education' onClick={() => {
-              setIsOpen(!isOpen)
-            }}>Education</MobileLink>
-            <GitHubButton style={{padding: '10px 16px',background: `${theme.primary}`, color: 'white',width: 'max-content'}} href={Bio.github} target="_blank">Github Profile</GitHubButton>
-          </MobileMenu>
-        }
-      </NavbarContainer>
-    </Nav>
-  )
-}
 
-export default Navbar
+        <NavItems aria-label="Primary Navigation">
+          {navLinks.map((item) => (
+            <NavLink key={item.href} href={item.href}>
+              {item.label}
+            </NavLink>
+          ))}
+        </NavItems>
+
+        <ButtonContainer>
+          <ThemeToggleButton
+            type="button"
+            onClick={toggleTheme}
+            aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+            title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {darkMode ? <FaSun /> : <FaMoon />}
+          </ThemeToggleButton>
+          <GitHubButton
+            href={Bio.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FaGithub />
+            GitHub
+          </GitHubButton>
+        </ButtonContainer>
+
+        <MobileControls>
+          <ThemeToggleButton
+            type="button"
+            onClick={toggleTheme}
+            aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {darkMode ? <FaSun /> : <FaMoon />}
+          </ThemeToggleButton>
+          <MobileIcon
+            type="button"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            onClick={() => setIsOpen((prev) => !prev)}
+          >
+            {isOpen ? <FaTimes /> : <FaBars />}
+          </MobileIcon>
+        </MobileControls>
+      </NavbarContainer>
+
+      {isOpen && (
+        <MobileMenu>
+          {navLinks.map((item) => (
+            <MobileLink
+              key={item.href}
+              href={item.href}
+              onClick={() => setIsOpen(false)}
+            >
+              {item.label}
+            </MobileLink>
+          ))}
+          <GitHubButton
+            style={{ width: "100%", marginTop: "6px" }}
+            href={Bio.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsOpen(false)}
+          >
+            <FaGithub />
+            GitHub Profile
+          </GitHubButton>
+        </MobileMenu>
+      )}
+    </Nav>
+  );
+};
+
+export default Navbar;

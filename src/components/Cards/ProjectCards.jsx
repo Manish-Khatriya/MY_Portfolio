@@ -1,149 +1,273 @@
-import React from 'react'
-import styled from 'styled-components'
+import React from "react";
+import styled from "styled-components";
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 
+const Card = styled.article`
+  width: 100%;
+  height: 100%;
+  background-color: ${({ theme }) => theme.card};
+  border: 1px solid
+    ${({ theme, $featured }) =>
+      $featured ? `${theme.primary}55` : theme.card_border};
+  border-radius: 18px;
+  box-shadow: ${({ theme }) => theme.shadow};
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 
-const Button = styled.button`
-    display: none;
-    width: 100%;
-    padding: 10px;
-    background-color: ${({ theme }) => theme.white};
-    color: ${({ theme }) => theme.text_black};
-    font-size: 14px;
-    font-weight: 700;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.8s ease-in-out;
-`
-const Card = styled.div`
-    width: 330px;
-    height: 490px;
-    background-color: ${({ theme }) => theme.card};
-    cursor: pointer;
-    border-radius: 10px;
-    box-shadow: 0 0 12px 4px rgba(0,0,0,0.4);
-    overflow: hidden;
-    padding: 26px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    transition: all 0.5s ease-in-out;
-    &:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 0 50px 4px rgba(0,0,0,0.6);
-        filter: brightness(1.1);
-    }
-    &:hover ${Button} {
-        display: block;
-    }
-`
+  &:hover {
+    transform: translateY(-6px);
+    border-color: ${({ theme }) => theme.card_hover_border};
+  }
+`;
+
+const ImageWrapper = styled.div`
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  contain: paint;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background-color: ${({ theme }) =>
+    theme.mode === "dark" ? "#0B0F19" : "#E2E8F0"};
+  border-bottom: 1px solid ${({ theme }) => theme.card_border};
+`;
+
+const BackdropBlur = styled.img`
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(18px) brightness(${({ theme }) => (theme.mode === "dark" ? 0.55 : 0.85)});
+  transform: scale(1.15);
+  pointer-events: none;
+`;
 
 const Image = styled.img`
-    width: 100%;
-    height: 180px;
-    background-color: ${({ theme }) => theme.white};
-    border-radius: 10px;
-    box-shadow: 0 0 16px 2px rgba(0,0,0,0.3);
-`
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  display: block;
+  transition: transform 0.35s ease;
+
+  ${Card}:hover & {
+    transform: scale(1.03);
+  }
+`;
+
+const CategoryLabel = styled.span`
+  width: fit-content;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: ${({ $featured, theme }) =>
+    $featured ? theme.primaryLight : theme.secondary};
+  background: ${({ $featured, theme }) =>
+    $featured ? `${theme.primary}1A` : `${theme.secondary}1A`};
+`;
+
+const Content = styled.div`
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 9px;
+`;
+
+const HeaderRow = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+`;
+
+const Title = styled.h3`
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: ${({ theme }) => theme.text_primary};
+  line-height: 1.3;
+`;
+
+const DateText = styled.span`
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: ${({ theme }) => theme.text_muted};
+  white-space: nowrap;
+  padding-top: 2px;
+`;
+
+const Description = styled.p`
+  font-size: 0.86rem;
+  line-height: 1.52;
+  color: ${({ theme }) => theme.text_secondary};
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+`;
 
 const Tags = styled.div`
-    width: 100%;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 4px;
-`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 2px;
+`;
 
 const Tag = styled.span`
-    font-size: 12px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.primary};
-    background-color: ${({ theme }) => theme.primary + 15};
-    padding: 2px 8px;
-    border-radius: 10px;
-`
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: ${({ theme }) => theme.primaryLight};
+  background-color: ${({ theme }) => `${theme.primary}18`};
+  padding: 3px 8px;
+  border-radius: 6px;
+`;
 
-const Details = styled.div`
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 0px;
-    padding: 0px 2px;
-`
-const Title = styled.div`
-    font-size: 20px;
-    font-weight: 600;
-    color: ${({ theme }) => theme.text_secondary};
-    overflow: hidden;
-    display: -webkit-box;
-    max-width: 100%;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-`
+const FooterRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  margin-top: 2px;
+  border-top: 1px solid ${({ theme }) => theme.card_border};
+`;
 
-const Date = styled.div`
-    font-size: 12px;
-    margin-left: 2px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_secondary + 80};
-    @media only screen and (max-width: 768px){
-        font-size: 10px;
-    }
-`
+const ActionLink = styled.a`
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: ${({ $primary, theme }) =>
+    $primary ? "#FFFFFF" : theme.text_primary};
+  background: ${({ $primary, theme }) =>
+    $primary ? theme.primary : theme.bgLight};
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid
+    ${({ $primary, theme }) => ($primary ? theme.primary : theme.card_border)};
+  transition: all 0.2s ease;
 
+  &:hover {
+    transform: translateY(-1px);
+    border-color: ${({ theme }) => theme.primary};
+    color: ${({ $primary, theme }) =>
+      $primary ? "#FFFFFF" : theme.primaryLight};
+    filter: ${({ $primary }) => ($primary ? "brightness(1.08)" : "none")};
+  }
+`;
 
-const Description = styled.div`
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_secondary + 99};
-    overflow: hidden;
-    margin-top: 8px;
-    display: -webkit-box;
-    max-width: 100%;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    text-overflow: ellipsis;
-`
+const DisabledAction = styled.span`
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.text_muted};
+  background: ${({ theme }) => theme.bgLight};
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px dashed ${({ theme }) => theme.card_border};
+  cursor: not-allowed;
+  opacity: 0.72;
+`;
 
-const Members = styled.div`
-    display: flex;
-    align-items: center;
-    padding-left: 10px;
-`
-const Avatar = styled.img`
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    margin-left: -10px;
-    background-color: ${({ theme }) => theme.white};
-    box-shadow: 0 0 10px rgba(0,0,0,0.2);
-    border: 3px solid ${({ theme }) => theme.card};
-`
+const ProjectCards = ({ project, featured = false }) => {
+  const hasLiveDemo =
+    project.webapp && project.webapp !== "#" && project.webapp.trim() !== "";
 
-const ProjectCards = ({project,setOpenModal}) => {
-    return (
-        <Card onClick={() => setOpenModal({state: true, project: project})}>
-            <Image src={project.image}/>
-            <Tags>
-                {project.tags?.map((tag, index) => (
-                <Tag>{tag}</Tag>
-                ))}
-            </Tags>
-            <Details>
-                <Title>{project.title}</Title>
-                <Date>{project.date}</Date>
-                <Description>{project.description}</Description>
-            </Details>
-            <Members>
-                {project.member?.map((member) => (
-                    <Avatar src={member.img}/>
-                ))}
-            </Members>
-            {/* <Button>View Project</Button> */}
-        </Card>
-    )
-}
+  return (
+    <Card $featured={featured}>
+      <ImageWrapper>
+        <BackdropBlur
+          src={project.image}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+        <Image
+          src={project.image}
+          alt={project.title}
+          loading="lazy"
+          decoding="async"
+        />
+      </ImageWrapper>
 
-export default ProjectCards
+      <Content>
+        <HeaderRow>
+          <CategoryLabel $featured={featured}>
+            {featured
+              ? "Featured Web App"
+              : project.category === "web app"
+              ? "Java Web App"
+              : "Flutter App"}
+          </CategoryLabel>
+          <DateText>{project.date}</DateText>
+        </HeaderRow>
+
+        <Title>{project.title}</Title>
+
+        <Description>{project.description}</Description>
+
+        <Tags>
+          {project.tags?.slice(0, 6).map((tag) => (
+            <Tag key={tag}>{tag}</Tag>
+          ))}
+        </Tags>
+
+        <FooterRow>
+          {project.github && (
+            <ActionLink
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaGithub size={15} />
+              GitHub
+            </ActionLink>
+          )}
+          {hasLiveDemo ? (
+            <ActionLink
+              $primary
+              href={project.webapp}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaExternalLinkAlt size={12} />
+              Live Demo
+            </ActionLink>
+          ) : (
+            <DisabledAction title="Live demo link coming soon">
+              <FaExternalLinkAlt size={12} />
+              Live Soon
+            </DisabledAction>
+          )}
+        </FooterRow>
+      </Content>
+    </Card>
+  );
+};
+
+export default React.memo(ProjectCards);

@@ -1,106 +1,133 @@
+import React from "react";
+import styled from "styled-components";
+import ExperienceCard from "../Cards/ExperienceCard";
+import { experiences } from "../../data/constants";
+import ScrollReveal from "../common/ScrollReveal";
 
-import React from 'react'
-import styled from 'styled-components'
-import Timeline from '@mui/lab/Timeline';
-import TimelineItem from '@mui/lab/TimelineItem';
-import TimelineSeparator from '@mui/lab/TimelineSeparator';
-import TimelineConnector from '@mui/lab/TimelineConnector';
-import TimelineContent from '@mui/lab/TimelineContent';
-import TimelineDot from '@mui/lab/TimelineDot';
-import ExperienceCard from '../Cards/ExperienceCard';
-import { experiences } from '../../data/constants';
+const Container = styled.section`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  padding: 60px 24px 44px;
 
-const Container = styled.div`
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-    z-index: 1;
-    align-items: center;
-    padding: 40px 0px 80px 0px;
-    @media (max-width: 960px) {
-        padding: 0px;
-    }
-`;
-
-const Wrapper = styled.div`
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-direction: column;
-    width: 100%;
-    max-width: 1350px;
-    padding: 80px 0;
-    gap: 12px;
-    @media (max-width: 960px) {
-        flex-direction: column;
-    }
-`;
-
-const Title = styled.div`
-font-size: 42px;
-text-align: center;
-font-weight: 600;
-margin-top: 20px;
-  color: ${({ theme }) => theme.text_primary};
   @media (max-width: 768px) {
-      margin-top: 12px;
-      font-size: 32px;
+    padding: 56px 20px 36px;
   }
 `;
 
-const Desc = styled.div`
-    font-size: 18px;
-    text-align: center;
-    max-width: 600px;
-    color: ${({ theme }) => theme.text_secondary};
-    @media (max-width: 768px) {
-        margin-top: 12px;
-        font-size: 16px;
+const Wrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1180px;
+  gap: 12px;
+`;
+
+const Eyebrow = styled.span`
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: ${({ theme }) => theme.primaryLight};
+`;
+
+const Title = styled.h2`
+  font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: ${({ theme }) => theme.text_primary};
+`;
+
+const Desc = styled.p`
+  font-size: 1.02rem;
+  text-align: center;
+  max-width: 650px;
+  line-height: 1.65;
+  color: ${({ theme }) => theme.text_secondary};
+  margin-bottom: 24px;
+`;
+
+const TimelineTrack = styled.div`
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-left: 32px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(
+      180deg,
+      ${({ theme }) => theme.primary} 0%,
+      ${({ theme }) => theme.secondary} 100%
+    );
+    border-radius: 2px;
+  }
+
+  @media (max-width: 640px) {
+    padding-left: 24px;
+  }
+`;
+
+const TimelineItem = styled.div`
+  position: relative;
+  width: 100%;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 26px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: ${({ theme }) => theme.primary};
+    border: 3px solid ${({ theme }) => theme.bg};
+    box-shadow: 0 0 0 2px ${({ theme }) => theme.primary};
+
+    @media (max-width: 640px) {
+      left: -22px;
     }
+  }
 `;
 
-const TimelineSection = styled.div`
-    width: 100%;
-    max-width: 1000px;
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-`;
+const Experience = () => {
+  return (
+    <Container id="experience">
+      <Wrapper>
+        <Eyebrow>Career Journey</Eyebrow>
+        <Title>Experience</Title>
+        <Desc>
+          Hands-on internship experience across Java backend engineering, responsive
+          web development, and cross-platform mobile applications.
+        </Desc>
 
+        <TimelineTrack>
+          {experiences.map((experience, idx) => (
+            <TimelineItem key={experience.id}>
+              <ScrollReveal delay={idx * 90}>
+                <ExperienceCard experience={experience} />
+              </ScrollReveal>
+            </TimelineItem>
+          ))}
+        </TimelineTrack>
+      </Wrapper>
+    </Container>
+  );
+};
 
-
-const index = () => {
-    return (
-        <Container id="experience">
-            <Wrapper>
-                <Title>Experience</Title>
-                <Desc>
-                    My work experience as a software engineer and working on different companies and projects.
-                </Desc>
-                <TimelineSection>
-                    <Timeline>
-                        {experiences.map((experience,index) => (
-                            <TimelineItem>
-                                <TimelineSeparator>
-                                    <TimelineDot variant="outlined" color="secondary" />
-                                    {index !== experiences.length - 1 && <TimelineConnector style={{ background: '#854CE6' }} />}
-                                </TimelineSeparator>
-                                <TimelineContent sx={{ py: '12px', px: 2 }}>
-                                    <ExperienceCard experience={experience}/>
-                                </TimelineContent>
-                            </TimelineItem>
-                        ))}
-                    </Timeline>
-
-                </TimelineSection>
-            </Wrapper>
-        </Container>
-    )
-}
-
-export default index
+export default Experience;

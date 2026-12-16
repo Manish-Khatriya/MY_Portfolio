@@ -1,389 +1,394 @@
 export const Bio = {
   name: "Manish Khatriya",
+  headline: "Java Full Stack Developer",
+  tagline: "Building scalable backend systems, clean REST APIs, and responsive full-stack web applications.",
   roles: [
-  "Flutter Developer",
-  "Mobile App Developer",
-  "UI/UX Enthusiast",
-  "Dart Programmer",
-],
+    "Java Full Stack Developer",
+    "Spring Boot Developer",
+    "REST API & SQL Engineer",
+    "Full Stack Web Developer",
+  ],
   description:
-  "I am a passionate Flutter Developer skilled in cross-platform app development using Flutter and Dart. Experienced with Firebase, REST APIs, and also have knowledge in Java development. Focused on building clean, responsive, and efficient mobile apps.",
+    "I am a Java Full Stack Developer specializing in Java, Spring Boot, RESTful APIs, Hibernate/JPA, MySQL, and modern frontend technologies (HTML, CSS, JavaScript). With a strong B.Tech foundation in Computer Science and prior cross-platform experience in Flutter, I focus on engineering reliable, maintainable web applications from database design to user interface.",
   github: "https://github.com/Manish-Khatriya",
   resume:
-      "https://drive.google.com/file/d/1nZpAWI65_la8udNdYG2LZGxbsH7aLRb-/view?usp=sharing",
+    "https://drive.google.com/file/d/1auE-gMmlfgN19UQyqss98qU5ZG85SYki/view?usp=sharing",
   linkedin: "https://linkedin.com/in/manish-khatriya-ab8763249",
   insta: "https://www.instagram.com/gurjar__manish27__/",
   facebook: "https://www.facebook.com/manish.khatriya.3",
 };
 
+export const aboutData = {
+  badge: "About Me",
+  title: "Java Full Stack Developer Building Practical Web Applications",
+  paragraphs: [
+    "I'm Manish Khatriya, a B.Tech graduate in Computer Science & Information Technology focused on Java Full Stack Development. I build structured backend systems using Java, Spring Boot, Hibernate/JPA, RESTful APIs, and MySQL, paired with clean, responsive interfaces in HTML, CSS, and JavaScript.",
+    "Through practical projects like Local Service Marketplace and PlayX, along with my internship experience, I enjoy turning real-world requirements into working full-stack software. Alongside web development, I also have working knowledge of Flutter and Dart for mobile app development.",
+  ],
+  focusPoints: [
+    "Writing clean, maintainable backend code with Core Java & Spring Boot",
+    "Designing relational databases and RESTful APIs with MySQL & Hibernate/JPA",
+    "Building responsive web interfaces and integrating payment & auth workflows",
+  ],
+  highlights: [
+    {
+      icon: "backend",
+      label: "Primary Stack",
+      value: "Java & Spring Boot",
+      detail: "RESTful APIs, Hibernate/JPA & layered backend architecture",
+    },
+    {
+      icon: "database",
+      label: "Database & Web",
+      value: "MySQL & Web UI",
+      detail: "SQL queries, schema design, HTML, CSS & JavaScript",
+    },
+    {
+      icon: "education",
+      label: "Qualification",
+      value: "B.Tech Graduate",
+      detail: "CS & IT • CGPA 8.14/10 (Graduated May 2026)",
+    },
+    {
+      icon: "mobile",
+      label: "Additional Knowledge",
+      value: "Flutter & Dart",
+      detail: "Working knowledge of cross-platform mobile apps & Firebase",
+    },
+  ],
+};
+
 export const skills = [
   {
-    title: "Mobile Development",
+    title: "Java & Backend Engineering",
+    tier: "Primary Skills",
+    priority: "primary",
+    subtitle: "Core server-side architecture, ORM, and API development",
     skills: [
       {
-        name: "Flutter",
-        image: "https://cdn.worldvectorlogo.com/logos/flutter-logo.svg",
+        name: "Java",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
       },
       {
-        name: "Dart",
-        image: "https://cdn.worldvectorlogo.com/logos/dart.svg",
+        name: "Core Java",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
       },
       {
-        name: "Android Studio",
-        image: "https://developer.android.com/studio/images/studio-icon-preview.svg",
+        name: "Advanced Java",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-plain.svg",
       },
       {
-        name: "Provider",
-        image: "https://upload.wikimedia.org/wikipedia/commons/1/17/Google-flutter-logo.png",
+        name: "Spring Boot",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg",
       },
       {
-        name: "REST APIs",
+        name: "Spring Framework",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg",
+      },
+      {
+        name: "RESTful APIs",
+        image: "https://cdn-icons-png.flaticon.com/512/2807/2807431.png",
+      },
+      {
+        name: "Hibernate / JPA",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/hibernate/hibernate-original.svg",
+      },
+    ],
+  },
+  {
+    title: "Database & Web Frontend",
+    tier: "Primary Skills",
+    priority: "primary",
+    subtitle: "Relational data modeling and responsive web interfaces",
+    skills: [
+      {
+        name: "MySQL",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg",
+      },
+      {
+        name: "SQL",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg",
+      },
+      {
+        name: "HTML",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
+      },
+      {
+        name: "CSS",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+      },
+      {
+        name: "JavaScript",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+      },
+    ],
+  },
+  {
+    title: "Developer Tools & Integration",
+    tier: "Secondary Skills",
+    priority: "secondary",
+    subtitle: "Build automation, version control, API testing & data management",
+    skills: [
+      {
+        name: "Git & GitHub",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
+      },
+      {
+        name: "Maven",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/maven/maven-original.svg",
+      },
+      {
+        name: "Postman",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg",
+      },
+      {
+        name: "Database Management",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg",
+      },
+      {
+        name: "API Integration",
         image: "https://cdn-icons-png.flaticon.com/512/2807/2807431.png",
       },
     ],
   },
   {
-    title: "Backend & Database",
+    title: "AI & Productivity Tools",
+    tier: "AI Tools",
+    priority: "ai",
+    subtitle: "AI-assisted coding, debugging, and rapid development workflow",
     skills: [
       {
-        name: "Java",
-        image: "https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg",
-      },
-      {
-        name: "OOP Concepts",
-        image: "https://cdn-icons-png.flaticon.com/512/2103/2103633.png",
-      },
-      {
-        name: "SQLite",
-        image: "https://upload.wikimedia.org/wikipedia/commons/3/38/SQLite370.svg",
-      },
-      {
-        name: "Firebase",
-        image: "https://www.vectorlogo.zone/logos/firebase/firebase-icon.svg",
-      },
-    ],
-  },
-  {
-    title: "Software & Tools",
-    skills: [
-      {
-        name: "Git",
-        image: "https://git-scm.com/images/logos/downloads/Git-Icon-1788C.png",
-      },
-      {
-        name: "GitHub",
-        image: "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
-      },
-      {
-        name: "VS Code",
-        image: "https://upload.wikimedia.org/wikipedia/commons/9/9a/Visual_Studio_Code_1.35_icon.svg",
-      },
-      {
-        name: "Android Studio",
-        image: "https://developer.android.com/studio/images/studio-icon-preview.svg",
-      },
-      {
-        name: "Canva",
-        image: "https://cdn.iconscout.com/icon/free/png-256/free-canva-3628698-3029931.png",
-      },
-      {
-        name: "Figma",
-        image: "https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg",
-      },
-    ],
-  },
-  {
-    title: "AI Tools",
-    skills: [
-      {
-        name: "Cursor IDE",
-        image: "https://registry.npmmirror.com/@lobehub/icons-static-png/latest/files/dark/cursor.png",
-      },
-      {
-        name: "FlutterFlow AI",
-        image: "https://avatars.githubusercontent.com/u/81043818?s=200&v=4",
+        name: "ChatGPT",
+        image:
+          "https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg",
       },
       {
         name: "Gemini AI",
-        image: "https://upload.wikimedia.org/wikipedia/commons/8/8f/Google-gemini-icon.svg",
+        image:
+          "https://upload.wikimedia.org/wikipedia/commons/8/8f/Google-gemini-icon.svg",
       },
       {
-        name: "ChatGPT",
-        image: "https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg",
+        name: "Antigravity",
+        image:
+          "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='ag' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234285F4'/%3E%3Cstop offset='50%25' stop-color='%238B5CF6'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23ag)'/%3E%3Cpath d='M32 14 L46 46 L39 46 L35.8 38 L28.2 38 L25 46 L18 46 Z M32 23 L29.6 32.5 L34.4 32.5 Z' fill='%23FFFFFF'/%3E%3C/svg%3E",
       },
     ],
   },
   {
-    title: "Professional Skills",
+    title: "Cross-Platform Mobile",
+    tier: "Additional Skills",
+    priority: "additional",
+    subtitle: "Prior mobile app development background retained as a secondary skill",
     skills: [
       {
-        name: "Design Understanding",
-        image: "https://cdn-icons-png.flaticon.com/512/3135/3135706.png",
+        name: "Flutter",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg",
       },
       {
-        name: "Good Communication",
-        image: "https://cdn-icons-png.flaticon.com/512/3050/3050525.png",
+        name: "Dart",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg",
       },
       {
-        name: "Problem Solving",
-        image: "https://cdn-icons-png.flaticon.com/512/2520/2520333.png",
-      },
-      {
-        name: "Team Collaboration",
-        image: "https://cdn-icons-png.flaticon.com/512/2886/2886714.png",
+        name: "Firebase",
+        image:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg",
       },
     ],
   },
 ];
 
-
 export const experiences = [
   {
     id: 0,
-    img: "https://i.imgur.com/KGRseya.png", 
-    role: "Java Developer Intern",
+    img: "https://i.imgur.com/KGRseya.png",
+    role: "Java Full Stack Developer Intern",
     company: "Ypsilon IT Solutions Pvt. Ltd.",
+    companyUrl: "http://www.ypsilonitsolutions.com/",
     date: "May 2024 – July 2024",
-    desc: "Designed and rolled out a Java-based hotel booking platform using Servlets, JSP, HTML/CSS, JavaScript, and MySQL. Built an admin dashboard to manage room availability, bookings, and customer records.",
+    track: "Java Full Stack",
+    points: [
+      "Developed a full-stack Hotel Booking System using Java, Spring Boot, Servlets, JSP, React, and MySQL.",
+      "Designed relational database schemas and backend logic to manage room availability, bookings, and customer records.",
+      "Built an Admin Dashboard enabling streamlined room inventory updates, reservation tracking, and user management.",
+    ],
     skills: [
-      "Core Java",
+      "Java",
+      "Spring Boot",
+      "React",
+      "RESTful APIs",
       "Servlets",
       "JSP",
       "MySQL",
       "HTML",
       "CSS",
       "JavaScript",
-      "Admin Dashboard",
     ],
-    doc: "https://i.imgur.com/fmohyOo.jpg", 
+    doc: "https://iili.io/oqbqE41.jpg",
   },
   {
     id: 1,
-    img: "https://i.postimg.cc/j5xWqJzK/download.png", 
-    role: "Flutter Developer Intern",
-    company: "Bharat Intern",
-    date: "Nov 2024 – Dec 2024",
-    desc: "Delivered 2+ cross-platform mobile apps using Flutter and Dart. Integrated Firebase Authentication, Realtime Database, and RESTful APIs, improving data sync speed by 30%.",
-    skills: [
-      "Flutter",
-      "Dart",
-      "Firebase Authentication",
-      "SQLite Database",
-      "REST APIs",
-      "Cross-Platform Development",
+    img: "https://i.postimg.cc/Gm9nR3BN/Artboard-1-1-lyst1747397263563-removebg-preview.jpg",
+    role: "Frontend Developer Intern",
+    company: "iStudio",
+    companyUrl: "https://internshipstudio.com/",
+    date: "Jan 2025 – Feb 2025",
+    track: "Frontend Development",
+    points: [
+      "Built responsive, cross-browser web pages using semantic HTML5, modern CSS3, and JavaScript.",
+      "Converted UI wireframes into clean, mobile-friendly layouts focused on usability and consistent visual hierarchy.",
+      "Delivered a complete frontend internship project following structured styling and modern web best practices.",
     ],
-    doc: "https://i.postimg.cc/28b15YBq/Manish-Bharat-intern.png", 
+    skills: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Responsive Design",
+      "UI Design",
+      "Web Development",
+    ],
+    doc: "https://iili.io/oqb3RxS.jpg",
   },
   {
     id: 2,
-    img: "https://i.postimg.cc/Gm9nR3BN/Artboard-1-1-lyst1747397263563-removebg-preview.jpg", 
-    role: "Web Design & Development Intern",
-    company: "iStudio",
-    date: "Jan 2025 – Feb 2025",
-    desc: "Completed a Website Design and Development Internship at iStudio, focusing on responsive UI design, HTML/CSS, and modern web practices. Strengthened front-end skills and gained real-world experience building user-friendly websites.",
-    skills: [
-      "HTML",
-      "CSS",
-      "Responsive Design",
-      "Web Development",
-      "UI Design",
-      "Internship Project",
+    img: "https://iili.io/CAGEGg2.jpg",
+    role: "Flutter App & UI Developer Intern",
+    company: "Sanjivani Vikas Foundation",
+    companyUrl: "https://www.sanjivanivikas.org/",
+    date: "Sep 2025 – Jan 2026",
+    track: "Mobile & UI Development",
+    points: [
+      "Engineered two cross-platform mobile applications using Flutter, Dart, and Firebase with maintainable architecture.",
+      "Translated 15+ Figma designs into responsive mobile UI screens and implemented Provider for state management.",
+      "Integrated Firebase Authentication and 5+ REST APIs for secure login and real-time data synchronization.",
     ],
-    doc: "https://i.postimg.cc/768FSgB8/Manish-Khatriya-Website-Design-and-Development-Internship-Internship.png", 
-  },
-  {
-  id: 3,
-  img: "https://iili.io/CAGEGg2.jpg",
-  role: "Flutter Developer Internship",
-  company: "Sanjivani Vikas Foundation",
-  date: "Sep 2025 – Jan 2026",
-  desc: "Worked as a Flutter Developer Intern and developed two cross-platform mobile applications using Flutter, Dart, and Firebase. Built 15+ responsive app screens from Figma designs, integrated Firebase Authentication and 5+ REST APIs for secure login and real-time data synchronization, and implemented Provider for efficient state management and scalable app architecture.",
-  skills: [
-    "Flutter",
-    "Dart",
-    "Firebase",
-    "Firebase Authentication",
-    "REST APIs",
-    "Provider",
-    "Figma",
-    "Git",
-    "GitHub",
-  ],
-  doc: "https://iili.io/CAGXfne.jpg",
+    skills: [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "REST APIs",
+      "Provider",
+      "Figma",
+      "Git & GitHub",
+    ],
+    doc: "https://iili.io/CAGXfne.jpg",
   },
 ];
 
 export const education = [
   {
-      id: 0,
-      image: "https://i.imgur.com/akyuWNu.jpg",
-      school: "Institute of Engineering Science, IPS Academy",
-      date: "June 2022 - May 2026",
-      grade: "CGPA: 8.14/10",
-      desc: "B.Tech in Computer Science and Engineering. Actively involved in hands-on projects, learning advanced programming concepts like Data Structures, Algorithms, and Machine Learning. Participated in hackathons, coding challenges, and technical seminars. Developed a strong foundation in software development, problem-solving, and teamwork. Currently exploring emerging technologies such as Artificial Intelligence, Web Development, and Data Analytics.",
-      degree: "Bachelor of Technology (B.Tech) in Computer Science and Information Technology",
-  },  
+    id: 0,
+    image: "https://i.imgur.com/akyuWNu.jpg",
+    school: "Institute of Engineering Science, IPS Academy",
+    date: "June 2022 – May 2026",
+    status: "Graduated",
+    grade: "CGPA: 8.14 / 10",
+    desc: "Graduated in Computer Science & Information Technology with a strong foundation in Java, Data Structures, DBMS, and Full Stack Web Development.",
+    degree:
+      "Bachelor of Technology (B.Tech) in Computer Science and Information Technology",
+  },
   {
     id: 1,
     image: "https://i.imgur.com/qLPdTcD.jpg",
     school: "Prabhat Convent H.S. School, Bediya",
-    date: "2019 - 2022",
+    date: "2019 – 2022",
+    status: "Completed",
     grade: "77%",
-    desc: "High School education with a focus on science and mathematics. Completed Higher Secondary (XII) with Mathematics as a core subject.",
-    degree: "Higher Secondary (XII), PCM",
+    desc: "Completed Higher Secondary (Class XII) under MP Board with Physics, Chemistry, and Mathematics as core subjects.",
+    degree: "Higher Secondary (XII), PCM — MP Board",
   },
   {
     id: 2,
     image: "https://i.imgur.com/V3AmmBh.jpg",
     school: "Drashti Public School, Sanawad",
-    date: "2017 - 2019",
+    date: "2017 – 2019",
+    status: "Completed",
     grade: "70%",
-    desc: "Secondary education with foundational knowledge in science. Completed Secondary (X) with Mathematics as a core subject.",
-    degree: "Secondary (X), Mathematics ",
+    desc: "Completed Secondary (Class X) under CBSE with a strong foundation in Science and Mathematics.",
+    degree: "Secondary (X), Mathematics — CBSE",
   },
 ];
-
 
 export const projects = [
   {
     id: 2,
-    title: "Smart Water Tracker & Reminder App",
-    date: "Nov 2025 - Jan 2026",
+    title: "PlayX – Gaming Accessories Platform",
+    featured: true,
+    date: "Oct 2026 – Nov 2026",
     description:
-      "Engineered a Smart Water Tracker & Reminder application using Flutter, Dart, and Firebase, enabling users to set personalized hydration goals, monitor daily water consumption, and receive timely reminders. Implemented real-time database synchronization, responsive UI/UX, and Provider-based state management for a seamless user experience.",
-    image: "https://iili.io/CAWXZTQ.png",
-    tags: [
-      "Flutter",
-      "Dart",
-      "Firebase",
-      "Realtime Database",
-      "Notifications",
-      "Figma",
-      "Provider",
+      "A full-stack e-commerce web platform tailored for gaming accessories. Features structured product browsing and categories, search and filtering, shopping cart and checkout flows, user authentication, and Razorpay payment gateway integration using test API credentials.",
+    highlights: [
+      "Product catalog with category navigation, search, and multi-criteria filtering",
+      "Persistent shopping cart, checkout summary, and authenticated user accounts",
+      "Razorpay payment gateway integration configured with test API credentials",
+      "Java Full Stack architecture with Spring Boot REST APIs and MySQL database",
     ],
-    category: "flutter app",
-    github: "https://github.com/Manish-Khatriya/Hydrify---Smart-Water-Tracker-Reminder",
-    webapp: "https://github.com/Manish-Khatriya/Hydrify---Smart-Water-Tracker-Reminder",
+    image: `${process.env.PUBLIC_URL}/GamingAccessories.png?v=2`,
+    tags: [
+      "Java",
+      "Spring Boot",
+      "RESTful APIs",
+      "MySQL",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Razorpay",
+    ],
+    category: "web app",
+    github: "https://github.com/Manish-Khatriya/PlayX",
+    webapp: "https://playx-frontend.vercel.app/",
   },
-
+  {
+    id: 1,
+    title: "Local Service Marketplace",
+    featured: true,
+    date: "Oct 2025 – Dec 2025",
+    description:
+      "A full-stack web-based local service marketplace platform built as a college project that connects customers with trusted local service providers. Designed with a structured Java Full Stack backend architecture supporting user authentication, service discovery, service booking, provider management, and payment integration.",
+    highlights: [
+      "Secure user authentication and role-based workflows for customers and service providers",
+      "Service discovery and category browsing for local home and technical services",
+      "End-to-end service booking management and provider profile management",
+      "RESTful API backend powered by Java, Spring Boot, Hibernate/JPA, and MySQL",
+    ],
+    image: `${process.env.PUBLIC_URL}/LocalLoom.png?v=2`,
+    tags: [
+      "Java",
+      "Spring Boot",
+      "RESTful APIs",
+      "Hibernate / JPA",
+      "MySQL",
+      "HTML",
+      "CSS",
+      "JavaScript",
+    ],
+    category: "web app",
+    github: "https://github.com/Manish-Khatriya/LocalLoom",
+    webapp: "https://localservice-customer.onrender.com/",
+  },
   {
     id: 3,
-    title: "Fashion Shop App",
-    date: "Sep 2025 - Nov 2025",
-    description:
-      "Engineered a Flutter-based Fashion Shop application with Firebase Authentication, Cloud Firestore, and REST API integration, enabling seamless product discovery, secure user login, and real-time data synchronization. Built a responsive and intuitive UI to deliver an engaging mobile shopping experience.",
-    image: "https://iili.io/CAWwf1t.png",
-    tags: [
-      "Flutter",
-      "Dart",
-      "Firebase",
-      "Cloud Firestore",
-      "REST API",
-      "E-commerce",
-      "Provider",
-    ],
-    category: "flutter app",
-    github: "https://github.com/Manish-Khatriya/Trendify---Fashion-Shop-App",
-    webapp: "https://github.com/Manish-Khatriya/Trendify---Fashion-Shop-App",
-  },
-
-  {
-    id: 4,
-    title: "Personal Health Tracker App",
-    date: "May 2025 - Jul 2025",
-    description:
-       "Engineered a Personal Health Tracker app using Flutter and Firebase with features including step tracking, health analytics dashboards, activity visualization, and Google Sign-In authentication. Implemented Provider for state management and built a responsive Material 3 UI for a seamless user experience.",
-    image: "https://iili.io/CAWvq5F.png",
-    tags: [
-      "Flutter",
-      "Firebase",
-      "Google Sign-In",
-      "Health Tracker",
-      "Material 3",
-      "Provider",
-    ],
-    category: "flutter app",
-    github: "https://github.com/Manish-Khatriya/DailyFit",
-    webapp: "https://github.com/Manish-Khatriya/DailyFit",
-  },
-
-  {
-    id: 5,
-    title: "Weather App",
-    date: "Jan 2025",
-    description:
-      "Built a weather forecasting app using Flutter and OpenWeatherMap API with real-time weather updates and a responsive mobile interface.",
-    image: "https://iili.io/FEq3Fvj.png",
-    tags: [
-      "Flutter",
-      "Dart",
-      "REST API",
-      "OpenWeatherMap",
-      "Responsive UI",
-      "Mobile App",
-    ],
-    category: "flutter app",
-    github: "https://github.com/Manish-Khatriya/Weather_app",
-    webapp:
-      "https://drive.google.com/file/d/1ZVmTSFWoE1EHlfO7XKDzU6BAvOaxbdKN/view?usp=sharing",
-  },
-
-  {
-    id: 6,
-    title: "BMI Calculator App",
-    date: "Jan 2025",
-    description:
-      "Created a BMI Calculator App using Flutter that calculates body mass index from user inputs with a clean and interactive interface.",
-    image: "https://iili.io/FEqEbg1.png",
-    tags: ["Flutter", "Dart", "UI Design", "BMI Logic", "Mobile App"],
-    category: "flutter app",
-    github: "https://github.com/Manish-Khatriya/BMI_app",
-    webapp:
-      "https://drive.google.com/file/d/1UlzS-G49aVJx6ij0gFfl3aqTRKQRXtqS/view?usp=sharing",
-  },
-
-  {
-    id: 7,
-    title: "ToDo App",
-    date: "Dec 2024",
-    description:
-      "Engineered a task management app using Flutter with CRUD operations, SQLite local storage, theme switching, and Provider state management.",
-    image: "https://iili.io/FEqIZ8B.png",
-    tags: [
-      "Flutter",
-      "Dart",
-      "SQLite",
-      "Provider",
-      "CRUD",
-      "Mobile App",
-      "Theme Manage",
-    ],
-    category: "flutter app",
-    github: "https://github.com/Manish-Khatriya/TODO_app",
-    webapp:
-      "https://drive.google.com/file/d/1nWYad8TAatL5kihrJVXOuEfddPUw5fyL/view?usp=sharing",
-  },
-
-  {
-    id: 8,
-    title: "Notes App",
-    date: "Dec 2024",
-    description:
-      "Developed a Notes App using Flutter and SQLite with note creation, editing, deletion, dark mode support, and Provider-based state management.",
-    image: "https://iili.io/FEfS8MX.png",
-    tags: ["Flutter", "Dart", "SQLite", "Provider", "CRUD", "Mobile App"],
-    category: "flutter app",
-    github: "https://github.com/Manish-Khatriya/Notes_app",
-    webapp:
-      "https://drive.google.com/file/d/19yh5-wJcdqtPVzpdp7KtJ7FYIc7jpyJz/view?usp=sharing",
-  },
-
-  {
-    id: 9,
     title: "Online Book Store",
-    date: "Jul 2024 - Aug 2024",
+    featured: false,
+    date: "Nov 2024 – Dec 2024",
     description:
-      "Built an online book store platform using Java, JSP, Servlets, and MySQL with authentication, search functionality, and order management features.",
+      "Built an online book store web platform using Java, JSP, Servlets, and MySQL with user authentication, book search functionality, and order management features.",
     image: "https://i.imgur.com/bO0Szuh.png",
     tags: [
       "Java",
@@ -393,19 +398,18 @@ export const projects = [
       "HTML",
       "CSS",
       "JavaScript",
-      "Eclipse IDE",
     ],
     category: "web app",
     github: "https://github.com/Manish-Khatriya/Online-Book-Store",
-    webapp: "#",
+    webapp: "https://github.com/Manish-Khatriya/Online-Book-Store",
   },
-
   {
-    id: 10,
+    id: 4,
     title: "Hotel Booking System",
-    date: "May 2024 - Jul 2024",
+    featured: false,
+    date: "May 2024 – Jul 2024",
     description:
-      "Developed a hotel booking management system using Java, JSP, Servlets, and MySQL with user authentication, room availability tracking, and booking management features.",
+      "Developed a hotel booking management system using Java, JSP, Servlets, and MySQL with user authentication, room availability tracking, admin controls, and booking management features.",
     image: "https://i.imgur.com/TZBZhMs.png",
     tags: [
       "Java",
@@ -415,12 +419,10 @@ export const projects = [
       "HTML",
       "CSS",
       "JavaScript",
-      "Bootstrap",
-      "Eclipse IDE",
     ],
     category: "web app",
     github: "https://github.com/Manish-Khatriya/Hotel-Booking-System",
-    webapp: "#",
+    webapp: "https://github.com/Manish-Khatriya/Hotel-Booking-System",
     member: [
       {
         name: "Manish Khatriya",
@@ -433,14 +435,74 @@ export const projects = [
         img: "https://i.imgur.com/AEPTWDh.jpg",
         linkedin:
           "https://www.linkedin.com/in/goutam-choudhary-8a286b250",
-        github: "#",
+        github: "",
       },
       {
         name: "Goutam Jain",
         img: "https://i.imgur.com/soHq9ZY.jpg",
-        linkedin: "#",
-        github: "#",
+        linkedin: "",
+        github: "",
       },
     ],
+  },
+  {
+    id: 5,
+    title: "Smart Water Tracker & Reminder App",
+    featured: false,
+    date: "Nov 2025 – Jan 2026",
+    description:
+      "Engineered a Smart Water Tracker & Reminder mobile application using Flutter, Dart, and Firebase, enabling users to set personalized hydration goals, monitor daily water consumption, and receive timely reminders with real-time database synchronization.",
+    image: "https://iili.io/CAWXZTQ.png",
+    tags: [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "Realtime Database",
+      "Provider",
+    ],
+    category: "flutter app",
+    github:
+      "https://github.com/Manish-Khatriya/Hydrify---Smart-Water-Tracker-Reminder",
+    webapp:
+      "https://github.com/Manish-Khatriya/Hydrify---Smart-Water-Tracker-Reminder",
+  },
+  {
+    id: 6,
+    title: "Fashion Shop App",
+    featured: false,
+    date: "Sep 2025 – Nov 2025",
+    description:
+      "Engineered a Flutter-based Fashion Shop application with Firebase Authentication, Cloud Firestore, and REST API integration, enabling product discovery, secure user login, and real-time data synchronization.",
+    image: "https://iili.io/CAWwf1t.png",
+    tags: [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "Cloud Firestore",
+      "REST API",
+      "Provider",
+    ],
+    category: "flutter app",
+    github: "https://github.com/Manish-Khatriya/Trendify---Fashion-Shop-App",
+    webapp: "https://github.com/Manish-Khatriya/Trendify---Fashion-Shop-App",
+  },
+  {
+    id: 7,
+    title: "Personal Health Tracker App",
+    featured: false,
+    date: "May 2025 – Jul 2025",
+    description:
+      "Engineered a Personal Health Tracker mobile app using Flutter and Firebase with step tracking, health analytics dashboards, activity visualization, and Google Sign-In authentication.",
+    image: "https://iili.io/CAWvq5F.png",
+    tags: [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "Google Sign-In",
+      "Provider",
+    ],
+    category: "flutter app",
+    github: "https://github.com/Manish-Khatriya/DailyFit",
+    webapp: "https://github.com/Manish-Khatriya/DailyFit",
   },
 ];

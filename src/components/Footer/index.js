@@ -1,85 +1,93 @@
-import styled from 'styled-components';
-import FacebookIcon from '@mui/icons-material/Facebook';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import InstagramIcon from '@mui/icons-material/Instagram';
-import { Bio } from '../../data/constants';
+import React from "react";
+import styled from "styled-components";
+import FacebookIcon from "@mui/icons-material/Facebook";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import InstagramIcon from "@mui/icons-material/Instagram";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import { Bio } from "../../data/constants";
 
-const FooterContainer = styled.div`
+const FooterContainer = styled.footer`
   width: 100%;
-  padding: 2rem 0;
+  padding: 48px 24px 36px;
   display: flex;
   justify-content: center;
-  //background: linear-gradient(100.26deg, rgba(0, 102, 255, 0.05) 42.33%, rgba(150, 0, 225, 0.05) 127.07%);
+  background: ${({ theme }) => theme.card};
+  border-top: 1px solid ${({ theme }) => theme.card_border};
 `;
 
-
-const FooterWrapper = styled.footer`
+const FooterWrapper = styled.div`
   width: 100%;
-  max-width: 1200px;
+  max-width: 1180px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
   align-items: center;
-  padding: 1rem;
   color: ${({ theme }) => theme.text_primary};
 `;
 
-const Logo = styled.h1`
-  font-weight: 600;
-  font-size: 20px;
-  color: ${({ theme }) => theme.primary};
+const Logo = styled.h2`
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  color: ${({ theme }) => theme.text_primary};
+`;
+
+const RoleLine = styled.p`
+  font-size: 0.92rem;
+  color: ${({ theme }) => theme.text_secondary};
+  text-align: center;
 `;
 
 const Nav = styled.nav`
-  width: 100%;
-  max-width: 800px;
-  margin-top: 0.5rem;
   display: flex;
-  flex-direction: row;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 24px;
   justify-content: center;
-  @media (max-width: 768px) {
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: center;
-    text-align: center;
-    font-size: 12px;
-  }
+  margin-top: 6px;
 `;
 
 const NavLink = styled.a`
-color: ${({ theme }) => theme.text_primary};
+  color: ${({ theme }) => theme.text_secondary};
   text-decoration: none;
-  font-size: 1.2rem;
-  transition: color 0.2s ease-in-out;
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+
   &:hover {
-    color: ${({ theme }) => theme.primary};
-  }
-  @media (max-width: 768px) {
-    font-size: 1rem;
+    color: ${({ theme }) => theme.primaryLight};
   }
 `;
 
 const SocialMediaIcons = styled.div`
   display: flex;
-  margin-top: 1rem;
+  gap: 14px;
+  margin-top: 6px;
 `;
 
 const SocialMediaIcon = styled.a`
-  display: inline-block;
-  margin: 0 1rem;
-  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid ${({ theme }) => theme.card_border};
+  background: ${({ theme }) => theme.bgLight};
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: ${({ theme }) => theme.text_primary};
-  transition: color 0.2s ease-in-out;
+  transition: all 0.2s ease;
+
   &:hover {
-    color: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.white};
+    background: ${({ theme }) => theme.primary};
+    border-color: ${({ theme }) => theme.primary};
+    transform: translateY(-2px);
   }
 `;
 
 const Copyright = styled.p`
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.soft2};
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: ${({ theme }) => theme.text_muted};
   text-align: center;
 `;
 
@@ -87,26 +95,61 @@ function Footer() {
   return (
     <FooterContainer>
       <FooterWrapper>
-        <Logo>Manish Khatriya</Logo>
-        <Nav>
+        <Logo>{Bio.name}</Logo>
+        <RoleLine>
+          Java Full Stack Developer &bull; Spring Boot &bull; RESTful APIs &bull; MySQL
+        </RoleLine>
+
+        <Nav aria-label="Footer navigation">
           <NavLink href="#about">About</NavLink>
           <NavLink href="#skills">Skills</NavLink>
-          <NavLink href="#experience">Experience</NavLink>
           <NavLink href="#projects">Projects</NavLink>
+          <NavLink href="#experience">Experience</NavLink>
           <NavLink href="#education">Education</NavLink>
+          <NavLink href="#contact">Contact</NavLink>
         </Nav>
-        <SocialMediaIcons>
-          <SocialMediaIcon href={Bio.facebook} target="display"><FacebookIcon /></SocialMediaIcon>
-          <SocialMediaIcon href={Bio.linkedin} target="display"><LinkedInIcon /></SocialMediaIcon>
-          <SocialMediaIcon href={Bio.insta} target="display"><InstagramIcon /></SocialMediaIcon>
-        </SocialMediaIcons>
-        <Copyright>
-          &copy; 2023 Manish Khatriya. All rights reserved.
-        </Copyright>
 
+        <SocialMediaIcons>
+          <SocialMediaIcon
+            href={Bio.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <GitHubIcon fontSize="small" />
+          </SocialMediaIcon>
+          <SocialMediaIcon
+            href={Bio.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <LinkedInIcon fontSize="small" />
+          </SocialMediaIcon>
+          <SocialMediaIcon
+            href={Bio.insta}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            <InstagramIcon fontSize="small" />
+          </SocialMediaIcon>
+          <SocialMediaIcon
+            href={Bio.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+          >
+            <FacebookIcon fontSize="small" />
+          </SocialMediaIcon>
+        </SocialMediaIcons>
+
+        <Copyright>
+          &copy; {new Date().getFullYear()} {Bio.name}. All rights reserved.
+        </Copyright>
       </FooterWrapper>
     </FooterContainer>
   );
 }
 
-export default Footer;
+export default React.memo(Footer);

@@ -1,53 +1,78 @@
 import { ThemeProvider } from "styled-components";
-import { useState } from "react";
-import { darkTheme, lightTheme } from './utils/Themes.js'
+import { useState, useEffect, useCallback, lazy, Suspense } from "react";
+import { darkTheme, lightTheme } from "./utils/Themes.js";
 import Navbar from "./components/Navbar";
-import './App.css';
-import { BrowserRouter as Router } from 'react-router-dom';
+import "./App.css";
+import { BrowserRouter as Router } from "react-router-dom";
 import HeroSection from "./components/HeroSection";
+import About from "./components/About";
 import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import Experience from "./components/Experience";
-import Education from "./components/Education";
-import ProjectDetails from "./components/ProjectDetails";
+import ScrollProgress from "./components/common/ScrollProgress";
 import styled from "styled-components";
 
-const Body = styled.div`
-  background-color: ${({ theme }) => theme.bg};
-  width: 100%;
-  overflow-x: hidden;
-`
+const Projects = lazy(() => import("./components/Projects"));
+const Experience = lazy(() => import("./components/Experience"));
+const Education = lazy(() => import("./components/Education"));
+const Contact = lazy(() => import("./components/Contact"));
+const Footer = lazy(() => import("./components/Footer"));
 
-const Wrapper = styled.div`
-  background: linear-gradient(38.73deg, rgba(204, 0, 187, 0.15) 0%, rgba(201, 32, 184, 0) 50%), linear-gradient(141.27deg, rgba(0, 70, 209, 0) 50%, rgba(0, 70, 209, 0.15) 100%);
+const Body = styled.main`
+  background-color: ${({ theme }) => theme.bg};
+  color: ${({ theme }) => theme.text_primary};
   width: 100%;
-  clip-path: polygon(0 0, 100% 0, 100% 100%,30% 98%, 0 100%);
-`
+  overflow-x: clip;
+  transition: background-color 0.3s ease, color 0.3s ease;
+`;
+
+const SectionSurface = styled.div`
+  position: relative;
+  width: 100%;
+  background: ${({ theme }) =>
+    theme.mode === "dark"
+      ? "radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.08) 0%, transparent 45%), radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.07) 0%, transparent 45%)"
+      : "radial-gradient(circle at 15% 15%, rgba(79, 70, 229, 0.05) 0%, transparent 45%), radial-gradient(circle at 85% 85%, rgba(8, 145, 178, 0.05) 0%, transparent 45%)"};
+`;
+
 function App() {
-  const [darkMode] = useState(true);
-  const [openModal, setOpenModal] = useState({ state: false, project: null });
-  console.log(openModal)
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem("portfolio-theme");
+      return saved ? saved === "dark" : true;
+    } catch {
+      return true;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("portfolio-theme", darkMode ? "dark" : "light");
+    } catch {
+      // ignore storage errors
+    }
+  }, [darkMode]);
+
+  const toggleTheme = useCallback(() => setDarkMode((prev) => !prev), []);
+
   return (
     <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
-      <Router >
-        <Navbar />
+      <Router>
+        <ScrollProgress />
+        <Navbar darkMode={darkMode} toggleTheme={toggleTheme} />
         <Body>
           <HeroSection />
-          <Wrapper>
+          <SectionSurface>
+            <About />
             <Skills />
-            <Experience />
-          </Wrapper>
-          <Projects openModal={openModal} setOpenModal={setOpenModal} />
-          <Wrapper>
-            <Education />
+          </SectionSurface>
+          <Suspense fallback={null}>
+            <Projects />
+            <SectionSurface>
+              <Experience />
+              <Education />
+            </SectionSurface>
             <Contact />
-          </Wrapper>
-          <Footer />
-          {openModal.state &&
-            <ProjectDetails openModal={openModal} setOpenModal={setOpenModal} />
-          }
+            <Footer />
+          </Suspense>
         </Body>
       </Router>
     </ThemeProvider>

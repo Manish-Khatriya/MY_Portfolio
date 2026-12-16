@@ -1,52 +1,77 @@
-import React from 'react'
-import { useState } from 'react'
-import { Container, Wrapper, Title, Desc, CardContainer, ToggleButtonGroup, ToggleButton, Divider } from './ProjectsStyle'
-import ProjectCard from '../Cards/ProjectCards'
-import { projects } from '../../data/constants'
+import React, { useState } from "react";
+import {
+  Container,
+  Wrapper,
+  Eyebrow,
+  Title,
+  Desc,
+  CardContainer,
+  ToggleButtonGroup,
+  ToggleButton,
+} from "./ProjectsStyle";
+import ProjectCard from "../Cards/ProjectCards";
+import { projects } from "../../data/constants";
+import ScrollReveal from "../common/ScrollReveal";
 
+const Projects = () => {
+  const [toggle, setToggle] = useState("all");
 
-const Projects = ({openModal,setOpenModal}) => {
-  const [toggle, setToggle] = useState('all');
+  const filteredProjects =
+    toggle === "all"
+      ? projects
+      : projects.filter((item) => item.category === toggle);
+
   return (
     <Container id="projects">
       <Wrapper>
+        <Eyebrow>Featured Work</Eyebrow>
         <Title>Projects</Title>
         <Desc>
-         I have worked on a wide range of projects, primarily focusing on Flutter App Development and web apps. Here are some of my key projects.
+          Full-stack web applications engineered with Java, Spring Boot, RESTful APIs,
+          and MySQL lead my portfolio, complemented by selected Flutter mobile projects.
         </Desc>
-        <ToggleButtonGroup >
-          {toggle === 'all' ?
-            <ToggleButton active value="all" onClick={() => setToggle('all')}>All</ToggleButton>
-            :
-            <ToggleButton value="all" onClick={() => setToggle('all')}>All</ToggleButton>
-          }
-          <Divider />
-          {toggle === 'flutter app' ?
-            <ToggleButton active value="flutter app" onClick={() => setToggle('flutter app')}>Flutter App</ToggleButton>
-            :
-            <ToggleButton value="flutter app" onClick={() => setToggle('flutter app')}>Flutter App</ToggleButton>
-          }
-          <Divider />
-          {toggle === 'web app' ?
-            <ToggleButton active value="web app" onClick={() => setToggle('web app')}>WEB APP'S</ToggleButton>
-            :
-            <ToggleButton value="web app" onClick={() => setToggle('web app')}>WEB APP'S</ToggleButton>
-          }
+
+        <ToggleButtonGroup role="tablist" aria-label="Filter projects by category">
+          <ToggleButton
+            type="button"
+            $active={toggle === "all"}
+            onClick={() => setToggle("all")}
+          >
+            All Projects
+          </ToggleButton>
+          <ToggleButton
+            type="button"
+            $active={toggle === "web app"}
+            onClick={() => setToggle("web app")}
+          >
+            Java / Web
+          </ToggleButton>
+          <ToggleButton
+            type="button"
+            $active={toggle === "flutter app"}
+            onClick={() => setToggle("flutter app")}
+          >
+            Flutter
+          </ToggleButton>
         </ToggleButtonGroup>
+
         <CardContainer>
-          {toggle === 'all' && projects
-            .map((project) => (
-              <ProjectCard project={project} openModal={openModal} setOpenModal={setOpenModal}/>
-            ))}
-          {projects
-            .filter((item) => item.category == toggle)
-            .map((project) => (
-              <ProjectCard project={project} openModal={openModal} setOpenModal={setOpenModal}/>
-            ))}
+          {filteredProjects.map((project, idx) => (
+            <ScrollReveal
+              key={project.id}
+              delay={(idx % 3) * 100}
+              fullHeight
+            >
+              <ProjectCard
+                project={project}
+                featured={Boolean(project.featured)}
+              />
+            </ScrollReveal>
+          ))}
         </CardContainer>
       </Wrapper>
     </Container>
-  )
-}
+  );
+};
 
-export default Projects
+export default Projects;
