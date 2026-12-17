@@ -419,7 +419,7 @@ const Contact = () => {
                 rel="noopener noreferrer"
               >
                 <FaWhatsapp size={19} style={{ color: "#25D366" }} />
-                Chat on WhatsApp (+91 9691259048)
+                Chat on WhatsApp
               </QuickLink>
               <QuickLink
                 href={Bio.linkedin}

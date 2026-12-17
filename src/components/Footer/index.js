@@ -4,6 +4,7 @@ import FacebookIcon from "@mui/icons-material/Facebook";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import GitHubIcon from "@mui/icons-material/GitHub";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import { Bio } from "../../data/constants";
 
 const FooterContainer = styled.footer`
@@ -125,6 +126,14 @@ function Footer() {
             aria-label="LinkedIn"
           >
             <LinkedInIcon fontSize="small" />
+          </SocialMediaIcon>
+          <SocialMediaIcon
+            href={Bio.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+          >
+            <WhatsAppIcon fontSize="small" />
           </SocialMediaIcon>
           <SocialMediaIcon
             href={Bio.insta}
