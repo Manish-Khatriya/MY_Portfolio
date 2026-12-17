@@ -14,6 +14,7 @@ export const Bio = {
   resume:
     "https://drive.google.com/file/d/1auE-gMmlfgN19UQyqss98qU5ZG85SYki/view?usp=sharing",
   linkedin: "https://linkedin.com/in/manish-khatriya-ab8763249",
+  whatsapp: "https://wa.me/919691259048",
   insta: "https://www.instagram.com/gurjar__manish27__/",
   facebook: "https://www.facebook.com/manish.khatriya.3",
 };

@@ -1,7 +1,14 @@
 import React, { useState, useRef } from "react";
 import styled from "styled-components";
 import { Snackbar, Alert } from "@mui/material";
-import { FaPaperPlane, FaLinkedin, FaGithub, FaFileAlt, FaCheckCircle } from "react-icons/fa";
+import {
+  FaPaperPlane,
+  FaLinkedin,
+  FaGithub,
+  FaFileAlt,
+  FaCheckCircle,
+  FaWhatsapp,
+} from "react-icons/fa";
 import { Bio } from "../../data/constants";
 import ScrollReveal from "../common/ScrollReveal";
 
@@ -406,6 +413,14 @@ const Contact = () => {
             </div>
 
             <QuickLinks>
+              <QuickLink
+                href={Bio.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FaWhatsapp size={19} style={{ color: "#25D366" }} />
+                Chat on WhatsApp (+91 9691259048)
+              </QuickLink>
               <QuickLink
                 href={Bio.linkedin}
                 target="_blank"
