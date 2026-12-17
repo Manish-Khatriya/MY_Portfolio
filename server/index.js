@@ -18,7 +18,13 @@ const allowedOrigins = (process.env.ALLOWED_ORIGINS || "http://localhost:3000,ht
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (process.env.NODE_ENV !== "production" || !origin || allowedOrigins.includes(origin)) {
+      const isVercelOrigin = origin && /^https:\/\/.*\.vercel\.app$/.test(origin);
+      if (
+        process.env.NODE_ENV !== "production" ||
+        !origin ||
+        isVercelOrigin ||
+        allowedOrigins.includes(origin)
+      ) {
         return callback(null, true);
       }
       return callback(new Error("Origin not allowed by CORS"));
@@ -106,7 +112,7 @@ function createTransporter() {
   });
 }
 
-app.get("/api/health", (_req, res) => {
+app.get(["/api/health", "/health"], (_req, res) => {
   res.json({
     status: "ok",
     smtpConfigured: Boolean(
@@ -118,7 +124,7 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
-app.post("/api/contact", contactLimiter, async (req, res) => {
+app.post(["/api/contact", "/contact"], contactLimiter, async (req, res) => {
   try {
     const { name, email, subject, message, website } = req.body || {};
 
@@ -215,4 +221,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, validateContactPayload };
+module.exports = app;
